@@ -1050,9 +1050,9 @@ export function shousetsuMoji(es, haku, swing) {
 }
 
 const NEIRO = {                                   // 楽器ごとの鳴らし方
-  sax: (s) => `note(${s.oto}).sound("${KAN.oto}").velocity(${s.tsuyosa}).nudge(${s.zure}).penv(${s.suberi}).pdecay(.09).vib(5.4).vibmod(${s.yure}).gate(1).attack(${s.tachi}).release(${s.hanashi}).lpf(1500).lpq(.5).lpenv(${s.akarusa}).lpattack(.03).lpdecay(.5).lpsustain(.85).gain(2).pan(.62).room(${KAN.room}).roomsize(${KAN.roomsize}).roomlp(${KAN.roomlp})`,
-  saxI: (s) => `sound(${s.oto}).bpf(2600, 1.2).adsr(.015, .08, .15, .04).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(1).pan(.62).room(${KAN.room}).roomsize(${KAN.roomsize}).roomlp(${KAN.roomlp})`,   // 息の音
-  vib: (s) => `note(${s.oto}).sound("vibraphone").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).release(.5).gain(.95).pan(.62).room(.2)`,
+  sax: (s) => `note(${s.oto}).sound("${KAN.oto}").velocity(${s.tsuyosa}).nudge(${s.zure}).penv(${s.suberi}).pdecay(.09).vib(5.4).vibmod(${s.yure}).gate(1).attack(${s.tachi}).release(${s.hanashi}).lpf(1500).lpq(.5).lpenv(${s.akarusa}).lpattack(.03).lpdecay(.5).lpsustain(.85).gain(2).pan(.30).room(${KAN.room}).roomsize(${KAN.roomsize}).roomlp(${KAN.roomlp})`,
+  saxI: (s) => `sound(${s.oto}).bpf(2600, 1.2).adsr(.015, .08, .15, .04).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(1).pan(.30).room(${KAN.room}).roomsize(${KAN.roomsize}).roomlp(${KAN.roomlp})`,   // 息の音
+  vib: (s) => `note(${s.oto}).sound("vibraphone").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).release(.5).gain(.95).pan(.30).room(.2)`,
   pno: (s) => `note(${s.oto}).sound("grand").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).release(${s.hanashi}).gain(.5).pan(.38).room(.16)`,
   // ハモンドは無限 Emerson 機関の作り方: 倍音を足し、2 声を少しずらして左右に置き、3200Hz で丸め、レスリーは音量と音程の揺れ。
   // ジャズの引き方(16' 5⅓' 8' を全開)にするため 1 オクターブ下を基音にして、その 1・2・3 倍音を主に出す
@@ -1067,24 +1067,24 @@ const NEIRO = {                                   // 楽器ごとの鳴らし方
   // ギター: 弦 4 本ぶんの同じ音作り。slowhand-infinity のやり方をジャズ向けに: 実物の録音を鳴らし、キャビネットのように低域と高域を切り、
   // ごく軽く歪ませて粒をそろえる。音の頭にはピックが弦に当たる音を重ねる。フレーズの頭は下から滑り込み、長い音は揺らす(音ごとに指定)
   // ナイロン弦のギター(FluidR3 の GM 音色)。gtr = ソロの単音、gtr2 = 指ではじく和音、gtr4 = 親指の低い音。歪ませない
-  gtr: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.006).release(.4).lpf(2600).lpq(.3).gain(1.85).pan(.38).room(.28).roomsize(2.6)`,
-  gtr2: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.008).release(.28).lpf(2100).lpq(.3).gain(1.36).pan(.38).room(.25).roomsize(2.6)`,
-  gtr3: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.003).release(.035).lpf(950).lpq(.3).gain(1.35).pan(.38).room(.14).roomsize(2.6)`,   // パームミュート: こもらせて、すぐ止める
-  gtr4: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.008).release(.25).lpf(1500).lpq(.3).gain(1.12).pan(.38).room(.2).roomsize(2.6)`,
-  rim: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.3).hpf(300).pan(.47).room(.16)`,
-  shaker: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.09).hpf(3500).pan(.6).room(.1)`,
-  gtrQ: (s) => `sound(${s.oto}).bpf(2800, 2.5).adsr(.02, .09, 0, .02).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.05).pan(.36)`,
-  gtrP: (s) => `sound(${s.oto}).hpf(2500).adsr(.001, .02, 0, .01).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.05).pan(.36)`,
+  gtr: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.006).release(.4).lpf(2600).lpq(.3).gain(1.85).pan(.63).room(.28).roomsize(2.6)`,
+  gtr2: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.008).release(.28).lpf(2100).lpq(.3).gain(1.36).pan(.63).room(.25).roomsize(2.6)`,
+  gtr3: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.003).release(.035).lpf(950).lpq(.3).gain(1.35).pan(.63).room(.14).roomsize(2.6)`,   // パームミュート: こもらせて、すぐ止める
+  gtr4: (s) => `note(${s.oto}).sound("gm_acoustic_guitar_nylon").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).attack(.008).release(.25).lpf(1500).lpq(.3).gain(1.12).pan(.63).room(.2).roomsize(2.6)`,
+  rim: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.3).hpf(300).pan(.28).room(.16)`,
+  shaker: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.09).hpf(3500).pan(.33).room(.1)`,
+  gtrQ: (s) => `sound(${s.oto}).bpf(2800, 2.5).adsr(.02, .09, 0, .02).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.05).pan(.63)`,
+  gtrP: (s) => `sound(${s.oto}).hpf(2500).adsr(.001, .02, 0, .01).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.05).pan(.63)`,
   pnoL: (s) => `note(${s.oto}).sound("grand").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).release(${s.hanashi}).gain(.42).pan(.34).room(.16)`,
   pnoR: (s) => `note(${s.oto}).sound("grand").velocity(${s.tsuyosa}).gain(.55).pan(.4).room(.25)`,
   bass: (s) => `note(${s.oto}).sound("gm_acoustic_bass").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).release(.09).gain(.95).lpf(1800).room(.05)`,
-  ride: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.3).hpf(500).pan(.56).room(.12)`,
-  hat: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.3).hpf(2000).pan(.44).room(.08)`,
-  kick: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.42).lpf(2500).room(.06)`,   // 裏拍でも踏むので、ずらしを掛ける(ジャズコンボのキックには無かった)
-  snare: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.42).lpf(7000).pan(.47).room(.14)`,
-  tom: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).gain(.24).hpf(150).lpf(3200).pan(.55).room(.14)`,   // タムは軽く小さく(持ち主の耳で重すぎた)
-  crash: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).gain(.28).pan(.6).room(.2)`,
-  brush: (s) => `sound(${s.oto}).hpf(3200).lpf(8000).adsr(.05, .12, .22, .06).velocity(${s.tsuyosa}).gain(.2).pan(.47).room(.14)`,   // ブラシでスネアをこする音
+  ride: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.3).hpf(500).pan(.33).room(.12)`,
+  hat: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.3).hpf(2000).pan(.25).room(.08)`,
+  kick: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.42).lpf(2500).pan(.29).room(.06)`,   // 裏拍でも踏むので、ずらしを掛ける(ジャズコンボのキックには無かった)
+  snare: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.42).lpf(7000).pan(.28).room(.14)`,
+  tom: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).gain(.24).hpf(150).lpf(3200).pan(.31).room(.14)`,   // タムは軽く小さく(持ち主の耳で重すぎた)
+  crash: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).gain(.28).pan(.34).room(.2)`,
+  brush: (s) => `sound(${s.oto}).hpf(3200).lpf(8000).adsr(.05, .12, .22, .06).velocity(${s.tsuyosa}).gain(.2).pan(.28).room(.14)`,   // ブラシでスネアをこする音
 };
 
 // リズム隊は 2 組いる。moto = 最初からのふたり(FluidR3 のベースと、あり物を合わせたドラム)、
@@ -1097,10 +1097,10 @@ const JZ_SOU = { rd: ["jzRide", [0.42, 0.7]], hh: ["jzPedal", []], kickSoft: ["j
 const jzOto = (e, b) => { const s = JZ_SOU[e.p]; if (!s) return e; return { ...e, p: `${s[0]}:${s[1].filter(x => e.v > x).length * 2 + ((Math.floor(e.t / 4) + b) & 1)}` }; };
 const NEIRO_SHIN = {
   bass: (s) => `note(${s.oto}).sound("jzBass").velocity(${s.tsuyosa}).nudge(${s.zure}).gate(1).release(.09).gain(1.98).lpf(1800).room(.05)`,
-  ride: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.76).hpf(500).pan(.56).room(.12)`,
-  hat: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.83).hpf(2000).pan(.44).room(.08)`,
-  kick: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).gain(4.57).lpf(2500).room(.06)`,
-  snare: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.63).lpf(7000).pan(.47).room(.14)`,
+  ride: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.76).hpf(500).pan(.33).room(.12)`,
+  hat: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.83).hpf(2000).pan(.25).room(.08)`,
+  kick: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).gain(4.57).lpf(2500).pan(.29).room(.06)`,
+  snare: (s) => `sound(${s.oto}).velocity(${s.tsuyosa}).nudge(${s.zure}).gain(.63).lpf(7000).pan(.28).room(.14)`,
 };
 // 始める前に読ませておく行(画面側が使う)
 export const jzYomu = (jzBase) => `samples(${JSON.stringify({ jzBass: Object.fromEntries(JZ_BASS.map(m => [JZ_NA(m), m + ".flac"])) })}, ${JSON.stringify(jzBase + "rubner/")}); samples(${JSON.stringify(Object.fromEntries([["jzRide", "ride", 6], ["jzPedal", "pedal", 2], ["jzKick", "kick", 4], ["jzSnare", "snare", 6]].map(([n, f, k]) => [n, Array.from({ length: k }, (_, i) => `${f}-${i + 1}.flac`)])))}, ${JSON.stringify(jzBase + "drums/")});`;
