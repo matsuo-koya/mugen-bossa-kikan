@@ -105,5 +105,14 @@
   <footer>音は <a href="https://github.com/DominikScholz/walzer">walzer</a> (MIT) が鳴らしています。ギターとテナーサックスとベース A は FluidR3 (MIT、WebAudioFont のデータ)、ビブラフォンは VCSL (CC0)、ドラムは uzu-drumkit と Sonic Pi (CC0)。ベース B は D. Smolken の Rubner (CC0)。無限ジャズコンボの仕組みを土台にしています。</footer>
 </main>
 <script type="module" src="app.js"></script>
+<script>
+(function () {
+  function post() {
+    window.parent.postMessage({type: 'nss-resize', height: document.documentElement.scrollHeight}, '*');
+  }
+  new ResizeObserver(post).observe(document.body);
+  window.addEventListener('load', post);
+})();
+</script>
 </body>
 </html>
